@@ -296,7 +296,7 @@ body {
 .undergrid {
     flex: 1;
     display: grid;
-    grid-template-columns: fit-content fit-content;
+    grid-template-columns: 5fr 1fr;
     grid-template-areas:
         "title title"
         "desc button";
