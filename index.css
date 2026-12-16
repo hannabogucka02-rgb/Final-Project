@@ -1,0 +1,488 @@
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Jaro:opsz@6..72&display=swap');
+
+:root {
+    /* COLORS */
+    --black: #1C1C1B;
+    --olive: #303481;
+    --blue: #346084;
+    --red: #C22828;
+    --beige: #EFBFC6;
+    --pink: #FFC2C8;
+    --yellow: #FFE499;
+
+    /* TYPOGRAPHY */
+    font-family: "Inconsolata", monospace;
+
+    /* FONT SIZES */
+    --fs-xs: 0.75rem;
+    --fs-sm: 0.875rem;
+    --fs-md: 1rem;
+    --fs-lg: 1.25rem;
+    --fs-xl: 1.75rem;
+    --fs-xxl: 2.5rem;
+    --fs-display: 4rem;
+
+    /* BORDER */
+    --border: 2px solid var(--black);
+
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/*custom cursor made with copilot & adjusted*/
+* {
+    cursor: none;
+}
+
+.custom-cursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: var(--space-lg);
+    pointer-events: none;
+    z-index: 999999;
+    transform: translate(-50%, -50%);
+    transition: color .2s ease;
+    font-size: var(--fs-lg);
+}
+
+.custom-cursor.hover {
+    color: var(--red);
+    animation: starHover .35s ease forwards;
+}
+
+@keyframes starHover {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg) scale(1);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(45deg) scale(1.4);
+    }
+}
+
+.custom-cursor.click {
+    animation: starClick .35s ease;
+}
+
+@keyframes starClick {
+
+    0% {
+        transform: translate(-50%, -50%) rotate(45deg) scale(1.4);
+        opacity: 1;
+    }
+
+    40% {
+        transform: translate(-50%, -50%) rotate(135deg) scale(0.5);
+        opacity: .5;
+        color: var(--yellow);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotate(180deg) scale(1.4);
+        opacity: 1;
+    }
+
+}
+
+
+
+/* free button from https://uiverse.io/arthur_6104/lovely-zebra-28 */
+.box-button {
+    cursor: none;
+    border: 2px solid black;
+    background-color: gray;
+    padding-bottom: 8px;
+    transition: 0.1s ease-in-out;
+    user-select: none;
+    border-radius: 3px;
+    width: fit-content;
+}
+
+.button {
+    background-color: #000000;
+    border: 1px solid #fff;
+    padding: 8px 15px;
+    font-family: "Inconsolata", monospace;
+    font-weight: 800;
+    font-size: var(--fs-sm);
+    color: white;
+    border-radius: var(--radius);
+}
+
+.box-button:active {
+    padding: 0;
+    margin-bottom: 10px;
+    transform: translateY(10px);
+}
+
+.button:hover {
+    background-color: var(--pink);
+    cursor: none;
+    color: black;
+}
+
+/* frames around */
+.bigframe,
+.placesboxes {
+    border-radius: 3px;
+    border: 2px solid #000;
+    background: #FFF;
+    box-shadow: -7px 7px 0 0 #000;
+}
+
+.smallframe,
+.musicframe {
+    border-radius: 2px;
+    border: 2px solid #000;
+    background: #FFF;
+    box-shadow: -4px 4px 0 0 #000;
+}
+
+/* Laptop */
+
+.mobile-only {
+    display: none;
+}
+
+.mobile-music{
+    display:none;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 1420px;
+    width: 100%;
+    gap: 30px;
+    margin: 0 auto;
+    overflow-x: hidden;
+}
+
+.topcontainer {
+    display: flex;
+    padding: 20px 20px;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+    border-bottom: 2px solid black;
+}
+
+.box-button {
+    background-color: #C22828;
+}
+
+.musicframe {
+    display: inline-flex;
+    padding: 8px 10px;
+    align-items: center;
+    gap: 20px;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    cursor: none;
+    border: 2px solid black;
+    background: white;
+    transition: 0.15s;
+}
+
+.musicframe:hover {
+    transform: translate(2px, 2px);
+}
+
+.musicframe:active {
+    transform: translate(4px, 4px);
+}
+
+.musicicon {
+    height: 30px;
+}
+
+.titlecontainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 40px;
+    gap: 60px;
+}
+
+.titletext {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.titleimage {
+    flex: 1;
+    max-width: fit-content;
+    width: 100%;
+    height: auto;
+}
+
+.t1 {
+    font-size: var(--fs-display);
+    font-weight: 800;
+}
+
+.t2 {
+    font-size: var(--fs-md);
+    font-weight: 600;
+}
+
+.whyexplore {
+    width: 100%;
+    display: flex;
+    padding: 20px 70px;
+    align-items: center;
+    gap: 80px;
+    align-self: stretch;
+    background: #221B1C;
+    color: #FFF;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.t3 {
+    font-family: Jaro;
+    font-size: var(--fs-xl);
+    font-weight: 400;
+    color: var(--red);
+}
+
+.whyexploreelements {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.whyicon {
+    height: 25px;
+}
+
+.placescontainer {
+    width: 100%;
+    display: flex;
+    padding: 0 40px 20px 40px;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+
+.placesboxes {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.placesimg {
+    width: 100%;
+    object-fit: cover;
+    display: block;
+    max-height: 150px;
+}
+
+.undergrid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: fit-content fit-content;
+    grid-template-areas:
+        "title title"
+        "desc button";
+    padding: 8px 20px 24px 20px;
+    gap: 10px;
+    align-items: center;
+}
+
+.titletext {
+    align-self: stretch;
+    grid-area: title;
+    justify-self: stretch;
+}
+
+.desctext {
+    width: 100%;
+    align-self: stretch;
+    grid-area: desc;
+}
+
+.arrow-button {
+    width: 50px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: black;
+    border: 2px solid white;
+    border-radius: var(--radius);
+}
+
+.buttongrid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    grid-area: button;
+}
+
+.arrow {
+    height: 10px;
+}
+
+.t4 {
+    font-family: Jaro;
+    font-size: var(--fs-xxl);
+    font-weight: 400;
+}
+
+
+/* Phone */
+@media (max-width: 768px) {
+    .desktop-only {
+        display: none;
+    }
+
+    .mobile-only {
+        display: flex;
+    }
+
+    body {
+        gap: 20px;
+    }
+
+    .titlecontainer {
+        width: 100%;
+        padding: 20px 20px 0 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .titletext {
+        width: 100%;
+    }
+
+    .t1 {
+        font-size: clamp(3rem, 12vw, 5rem);
+        line-height: .9;
+        max-width: 9ch;
+    }
+
+    .t2 {
+        max-width: 45ch;
+        line-height: 1.4;
+    }
+
+    .t3 {
+        font-family: Jaro;
+        font-size: 1.5rem;
+    }
+
+    .t4 {
+        font-family: Jaro;
+        font-size: 3rem;
+        font-weight: 400;
+    }
+
+    .placescontainer {
+        width: 100%;
+        padding: 0 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .placesboxes {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .ukh {
+        background-color: var(--beige);
+    }
+
+    .godsbanen {
+        background-color: var(--yellow);
+    }
+
+    .institut {
+        background-color: #C2C89A;
+    }
+
+    .undergrid {
+        width: 100%;
+        align-items: center;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "title title"
+            "desc button";
+        gap: 12px 20px;
+        padding: 16px;
+        align-items: center;
+    }
+
+    .titletext {
+        grid-area: title;
+        align-self: stretch;
+    }
+
+    .textsquares {
+        grid-area: desc;
+
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .textbox {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px 10px;
+        background: #fff;
+        border: var(--border);
+        border-radius: var(--radius);
+
+        font-size: var(--fs-xs);
+        font-weight: 700;
+    }
+
+    .footer {
+        width: 100%;
+        padding: 0 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .phone-button {
+        width: 100%;
+        justify-content: center;
+        background-color: #000;
+        border: 2px solid #fff;
+        border-radius: var(--radius);
+        padding: 10px 16px;
+        color: white;
+        font-family: "Inconsolata", monospace;
+        font-size: var(--fs-sm);
+        font-weight: 800;
+    }
+
+    .box-button.mobile-only {
+        width: 100%;
+    }
+}
