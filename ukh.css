@@ -36,6 +36,11 @@
     cursor: none;
 }
 
+* {
+    text-decoration: none;
+}
+
+
 .custom-cursor {
     position: fixed;
     left: 0;
